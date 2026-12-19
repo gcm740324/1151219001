@@ -1,1 +1,1001 @@
-111
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="一張可以親手打開、點亮聖誕樹，並收藏暖心祝福的 3D 聖誕卡片。"
+    />
+    <meta name="theme-color" content="#14211d" />
+    <title>冬日來信 — 一張互動聖誕卡</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --pine: #17352b;
+        --pine-deep: #10251f;
+        --cream: #f5eedf;
+        --gold: #e7c786;
+        --muted: #b4c0b5;
+        font-family:
+          "Avenir Next", Avenir, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei",
+          sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        color: var(--cream);
+        background:
+          radial-gradient(ellipse at 50% 45%, rgb(62 91 69 / 25%), transparent 48%),
+          radial-gradient(ellipse at 50% 100%, rgb(98 70 46 / 12%), transparent 45%),
+          #14211d;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .page {
+        position: relative;
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+        align-items: center;
+        padding: 27px 24px 24px;
+        overflow: hidden;
+      }
+
+      .grain {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.19;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.18' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      .topbar,
+      .footer {
+        display: flex;
+        width: min(100%, 1120px);
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #e9e5d7;
+        font-size: 13px;
+        letter-spacing: 0.13em;
+      }
+
+      .brand-mark {
+        color: var(--gold);
+        font-size: 19px;
+      }
+
+      .edition {
+        color: #aab8a9;
+        font-size: 11px;
+        letter-spacing: 0.17em;
+      }
+
+      main {
+        display: flex;
+        width: 100%;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 34px 0 30px;
+      }
+
+      .intro {
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--gold);
+        font-size: 10px;
+        letter-spacing: 0.32em;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
+        font-size: clamp(30px, 5vw, 46px);
+        font-weight: 400;
+        letter-spacing: 0.12em;
+      }
+
+      .subtitle {
+        margin: 11px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+      }
+
+      .scene {
+        width: min(740px, calc(100vw - 42px));
+        perspective: 1800px;
+      }
+
+      .card {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1.68;
+        border-radius: 9px;
+        background: #e9dfc9;
+        box-shadow:
+          0 38px 80px rgb(0 0 0 / 34%),
+          0 10px 24px rgb(0 0 0 / 18%),
+          0 0 0 1px rgb(243 226 188 / 13%);
+        transform-style: preserve-3d;
+      }
+
+      .card::after {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        border: 1px solid rgb(255 255 255 / 27%);
+        border-radius: inherit;
+        content: "";
+        pointer-events: none;
+      }
+
+      .left-page,
+      .right-page {
+        position: relative;
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 8%;
+      }
+
+      .left-page {
+        text-align: center;
+      }
+
+      .small-star {
+        margin-bottom: 16px;
+        color: #b89554;
+        font-size: 20px;
+      }
+
+      .letter-heading {
+        margin: 0;
+        font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
+        font-size: clamp(21px, 3.4vw, 36px);
+        font-weight: 400;
+        line-height: 1.55;
+        letter-spacing: 0.07em;
+      }
+
+      .letter-copy {
+        max-width: 245px;
+        margin: 14px 0 0;
+        color: #687365;
+        font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
+        font-size: clamp(11px, 1.45vw, 14px);
+        line-height: 2;
+        letter-spacing: 0.05em;
+      }
+
+      .signature {
+        margin: 20px 0 0;
+        color: #9c8154;
+        font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
+        font-size: 12px;
+        letter-spacing: 0.13em;
+      }
+
+      .right-page {
+        justify-content: space-around;
+        padding: 4% 5% 3%;
+      }
+
+      .tree-art {
+        display: block;
+        width: min(85%, 210px);
+        max-height: 83%;
+        overflow: visible;
+        filter: drop-shadow(0 7px 6px rgb(75 61 39 / 13%));
+      }
+
+      .tree-star {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: twinkle 2.5s ease-in-out infinite;
+      }
+
+      .bulb {
+        opacity: 0.38;
+        transition:
+          opacity 350ms ease,
+          filter 350ms ease;
+      }
+
+      .lights-on .bulb {
+        opacity: 1;
+        filter: drop-shadow(0 0 6px currentColor);
+        animation: glow 1.8s ease-in-out infinite alternate;
+      }
+
+      .lights-on .bulb:nth-of-type(even) {
+        animation-delay: 0.65s;
+      }
+
+      .right-caption {
+        margin: -4px 0 0;
+        color: #8b826c;
+        font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+      }
+
+      .cover {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        overflow: hidden;
+        border-radius: inherit;
+        background: var(--pine);
+        transform-origin: left center;
+        transform-style: preserve-3d;
+        transition: transform 1100ms cubic-bezier(0.2, 0.72, 0.2, 1);
+        will-change: transform;
+      }
+
+      .card.is-open .cover {
+        transform: rotateY(-179deg);
+      }
+
+      .cover-face,
+      .cover-inside {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        backface-visibility: hidden;
+      }
+
+      .cover-face {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #f1e7cf;
+        background:
+          radial-gradient(ellipse at 50% 38%, rgb(80 117 79 / 48%), transparent 48%),
+          linear-gradient(138deg, #1d4434, #17362c 56%, #122920);
+        text-align: center;
+      }
+
+      .cover-face::before,
+      .cover-face::after {
+        position: absolute;
+        inset: 13px;
+        border: 1px solid rgb(226 199 141 / 34%);
+        border-radius: 4px;
+        content: "";
+        pointer-events: none;
+      }
+
+      .cover-face::after {
+        inset: 19px;
+        border-color: rgb(226 199 141 / 14%);
+      }
+
+      .cover-sparkles {
+        position: absolute;
+        inset: 0;
+        color: rgb(236 211 157 / 65%);
+        pointer-events: none;
+      }
+
+      .sparkle {
+        position: absolute;
+        font-family: Georgia, serif;
+        animation: twinkle 3s ease-in-out infinite;
+      }
+
+      .sparkle:nth-child(1) {
+        top: 16%;
+        left: 22%;
+        font-size: 14px;
+      }
+
+      .sparkle:nth-child(2) {
+        top: 27%;
+        right: 19%;
+        font-size: 9px;
+        animation-delay: 0.8s;
+      }
+
+      .sparkle:nth-child(3) {
+        right: 26%;
+        bottom: 22%;
+        font-size: 13px;
+        animation-delay: 1.4s;
+      }
+
+      .cover-tree {
+        width: clamp(115px, 23%, 175px);
+        height: auto;
+        margin: 0 0 5px;
+        filter: drop-shadow(0 9px 13px rgb(0 0 0 / 17%));
+      }
+
+      .cover-kicker {
+        margin: 10px 0 9px;
+        color: #d5bc83;
+        font-size: 9px;
+        letter-spacing: 0.32em;
+      }
+
+      .cover-title {
+        margin: 0;
+        font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
+        font-size: clamp(23px, 4vw, 37px);
+        font-weight: 400;
+        letter-spacing: 0.18em;
+      }
+
+      .cover-year {
+        margin: 14px 0 0;
+        color: #c1cbb9;
+        font-size: 10px;
+        letter-spacing: 0.33em;
+      }
+
+      .cover-inside {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        color: #334335;
+        background:
+          linear-gradient(90deg, transparent calc(50% - 1px), rgb(86 77 54 / 12%) 50%, transparent calc(50% + 1px)),
+          radial-gradient(ellipse at 50% 18%, #fffdf6 0%, transparent 57%),
+          #f4efdf;
+        border-radius: inherit;
+        overflow: hidden;
+        box-shadow: inset 0 0 22px rgb(85 72 49 / 8%);
+        transform: rotateY(180deg);
+      }
+
+      .inside-controls {
+        display: flex;
+        min-height: 28px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 20px;
+      }
+
+      .action-button {
+        display: inline-flex;
+        min-height: 30px;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border: 1px solid rgb(166 137 81 / 42%);
+        border-radius: 999px;
+        color: #70603f;
+        background: rgb(255 255 255 / 37%);
+        cursor: pointer;
+        font-size: 10px;
+        letter-spacing: 0.07em;
+        transition:
+          color 180ms ease,
+          background 180ms ease,
+          transform 180ms ease,
+          border-color 180ms ease;
+      }
+
+      .action-button:hover {
+        border-color: #aa8b50;
+        color: #4a503d;
+        background: #fffaf0;
+        transform: translateY(-1px);
+      }
+
+      .action-button:focus-visible,
+      .main-button:focus-visible {
+        outline: 2px solid #e4c47d;
+        outline-offset: 4px;
+      }
+
+      .action-button[aria-pressed="true"] {
+        border-color: rgb(119 141 87 / 60%);
+        color: #425b3d;
+        background: #e6ebdc;
+      }
+
+      .gift-reveal {
+        position: absolute;
+        z-index: 3;
+        right: 9%;
+        bottom: 18%;
+        left: 9%;
+        padding: 13px 15px;
+        border: 1px solid rgb(184 151 87 / 32%);
+        border-radius: 7px;
+        color: #5b614f;
+        background: #fffaf0;
+        box-shadow: 0 8px 18px rgb(80 69 47 / 12%);
+        font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
+        font-size: clamp(11px, 1.6vw, 14px);
+        line-height: 1.8;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition:
+          opacity 250ms ease,
+          transform 250ms ease;
+      }
+
+      .gift-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .gift-icon {
+        display: block;
+        margin-bottom: 3px;
+        font-family: sans-serif;
+        font-size: 18px;
+      }
+
+      .actions {
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 27px;
+      }
+
+      .main-button {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 22px;
+        border: 1px solid #e7ca91;
+        border-radius: 999px;
+        color: #1a2c25;
+        background: #e7cf9f;
+        box-shadow: 0 5px 20px rgb(0 0 0 / 14%);
+        cursor: pointer;
+        font-size: 13px;
+        letter-spacing: 0.09em;
+        transition:
+          background 180ms ease,
+          transform 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .main-button:hover {
+        background: #f0dcaf;
+        box-shadow: 0 8px 24px rgb(0 0 0 / 19%);
+        transform: translateY(-2px);
+      }
+
+      .button-arrow {
+        font-size: 17px;
+        line-height: 1;
+        transition: transform 220ms ease;
+      }
+
+      .main-button:hover .button-arrow {
+        transform: translateX(3px);
+      }
+
+      .hint {
+        margin: 13px 0 0;
+        color: #aab6a8;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+      }
+
+      .footer {
+        color: #839288;
+        font-size: 10px;
+        letter-spacing: 0.11em;
+      }
+
+      .footer-note {
+        color: #b7ad94;
+      }
+
+      .snow-layer {
+        position: fixed;
+        z-index: 5;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .snowflake {
+        position: absolute;
+        top: -14px;
+        left: var(--left);
+        color: #fff9e9;
+        font-size: var(--size);
+        opacity: var(--opacity);
+        animation: snowfall var(--duration) linear var(--delay) infinite;
+        filter: drop-shadow(0 0 3px rgb(255 255 255 / 35%));
+      }
+
+      .snow-toggle {
+        position: fixed;
+        z-index: 6;
+        top: 20px;
+        right: 22px;
+        display: none;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid rgb(231 207 159 / 38%);
+        border-radius: 50%;
+        color: #e7cf9f;
+        background: rgb(20 33 29 / 84%);
+        cursor: pointer;
+        font-size: 17px;
+        backdrop-filter: blur(8px);
+      }
+
+      .snow-toggle.is-ready {
+        display: grid;
+      }
+
+      .snow-toggle[aria-pressed="true"] {
+        color: #1a2c25;
+        background: #e7cf9f;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.72;
+          transform: scale(0.94);
+        }
+
+        50% {
+          opacity: 1;
+          transform: scale(1.09);
+        }
+      }
+
+      @keyframes glow {
+        from {
+          filter: drop-shadow(0 0 3px currentColor);
+        }
+
+        to {
+          filter: drop-shadow(0 0 9px currentColor);
+        }
+      }
+
+      @keyframes snowfall {
+        0% {
+          transform: translate3d(0, -4vh, 0) rotate(0);
+        }
+
+        50% {
+          transform: translate3d(24px, 52vh, 0) rotate(180deg);
+        }
+
+        100% {
+          transform: translate3d(-18px, 108vh, 0) rotate(360deg);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .page {
+          min-height: 100svh;
+          padding: 20px 18px 17px;
+        }
+
+        .edition {
+          font-size: 9px;
+        }
+
+        main {
+          padding: 34px 0 26px;
+        }
+
+        .intro {
+          margin-bottom: 25px;
+        }
+
+        .subtitle {
+          font-size: 11px;
+        }
+
+        .scene {
+          width: min(500px, calc(100vw - 36px));
+        }
+
+        .card {
+          aspect-ratio: 1 / 1.03;
+        }
+
+        .left-page {
+          padding: 7%;
+        }
+
+        .letter-heading {
+          font-size: clamp(19px, 5.5vw, 28px);
+        }
+
+        .letter-copy {
+          margin-top: 10px;
+          font-size: clamp(9px, 2.6vw, 12px);
+          line-height: 1.8;
+        }
+
+        .small-star {
+          margin-bottom: 9px;
+          font-size: 16px;
+        }
+
+        .signature {
+          margin-top: 12px;
+          font-size: 10px;
+        }
+
+        .inside-controls {
+          flex-direction: column;
+          gap: 5px;
+          margin-top: 13px;
+        }
+
+        .action-button {
+          min-height: 27px;
+          padding: 4px 8px;
+          font-size: 9px;
+        }
+
+        .right-page {
+          padding: 6% 3%;
+        }
+
+        .tree-art {
+          width: 98%;
+          max-height: 78%;
+        }
+
+        .right-caption {
+          font-size: 9px;
+          letter-spacing: 0.1em;
+        }
+
+        .gift-reveal {
+          right: 5%;
+          bottom: 16%;
+          left: 5%;
+          padding: 9px 7px;
+          font-size: 10px;
+        }
+
+        .cover-face::before {
+          inset: 9px;
+        }
+
+        .cover-face::after {
+          inset: 14px;
+        }
+
+        .cover-tree {
+          width: clamp(100px, 39%, 150px);
+          margin-bottom: 0;
+        }
+
+        .cover-kicker {
+          margin-top: 6px;
+          font-size: 8px;
+        }
+
+        .cover-title {
+          font-size: clamp(22px, 6vw, 31px);
+        }
+
+        .cover-year {
+          margin-top: 9px;
+          font-size: 9px;
+        }
+
+        .actions {
+          margin-top: 22px;
+        }
+
+        .footer {
+          gap: 12px;
+          font-size: 9px;
+        }
+
+        .snow-toggle {
+          top: 14px;
+          right: 14px;
+          width: 34px;
+          height: 34px;
+        }
+      }
+
+      @media (max-width: 370px) {
+        .page {
+          padding-right: 12px;
+          padding-left: 12px;
+        }
+
+        .scene {
+          width: calc(100vw - 26px);
+        }
+
+        .letter-copy {
+          font-size: 9px;
+        }
+
+        .action-button {
+          padding-right: 6px;
+          padding-left: 6px;
+          font-size: 8px;
+        }
+
+        .footer {
+          font-size: 8px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="grain" aria-hidden="true"></div>
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> 冬日來信</div>
+        <span class="edition">A LITTLE CHRISTMAS MAGIC</span>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">THIS SEASON, MADE FOR YOU</p>
+          <h1 id="page-title">把祝福，輕輕打開</h1>
+          <p class="subtitle">一張藏著冬日驚喜的立體聖誕卡片</p>
+        </section>
+
+        <div class="scene">
+          <article class="card" id="card" aria-label="互動式 3D 聖誕卡片">
+            <div class="cover">
+              <div class="cover-face">
+                <div class="cover-sparkles" aria-hidden="true">
+                  <span class="sparkle">✧</span>
+                  <span class="sparkle">✳</span>
+                  <span class="sparkle">✧</span>
+                </div>
+                <svg class="cover-tree" viewBox="0 0 180 205" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="90" cy="192" rx="49" ry="6" fill="#0c211a" opacity=".32" />
+                  <path d="m90 15 4 11 12 .5-9 7 3.5 11-10.5-6-10.5 6 3.5-11-9-7 12-.5z" fill="#e7c77f" />
+                  <path d="m89 40-28 41h15L45 119h22l-35 45h116l-35-45h22L89 81h15z" fill="#77916c" />
+                  <path d="m90 53-20 32h14l-23 35h20l-24 34h67l-24-34h20L97 85h14z" fill="#91a481" />
+                  <path d="M83 164h14v23H83z" fill="#9d7954" />
+                  <path d="M58 123c11 5 7 14 18 18s12 11 23 14 13 10 22 13" fill="none" stroke="#dac58e" stroke-linecap="round" stroke-width="2" />
+                  <circle cx="63" cy="126" r="3" fill="#e5c779" />
+                  <circle cx="78" cy="140" r="3" fill="#cf8670" />
+                  <circle cx="98" cy="153" r="3" fill="#e5c779" />
+                  <circle cx="120" cy="167" r="3" fill="#cf8670" />
+                  <circle cx="101" cy="96" r="3" fill="#d6b66f" />
+                  <circle cx="67" cy="108" r="2" fill="#f2e7ca" opacity=".8" />
+                  <circle cx="121" cy="104" r="2" fill="#f2e7ca" opacity=".8" />
+                </svg>
+                <p class="cover-kicker">A WISH FOR YOU</p>
+                <h2 class="cover-title">聖誕快樂</h2>
+                <p class="cover-year">MERRY &amp; BRIGHT · 2026</p>
+              </div>
+
+              <div class="cover-inside">
+                <section class="left-page" aria-label="聖誕祝福">
+                  <span class="small-star" aria-hidden="true">✳</span>
+                  <h2 class="letter-heading">親愛的你，<br />聖誕快樂</h2>
+                  <p class="letter-copy">願這個冬天，<br />有熱茶、有笑聲，<br />也有一個讓心暖暖的人。</p>
+                  <p class="signature">願你被溫柔以待</p>
+                </section>
+                <section class="right-page" aria-label="聖誕樹與互動驚喜">
+                  <svg class="tree-art" id="tree-art" viewBox="0 0 220 280" role="img" aria-label="一棵掛著彩燈的聖誕樹" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="110" cy="264" rx="70" ry="9" fill="#d9d0b9" />
+                    <path d="M108 43 76 91h17L58 137h25l-42 51h138l-42-51h25l-35-46h17l-32-48z" fill="#315744" />
+                    <path d="m108 60-25 34h17l-31 42h24l-31 39h93l-31-39h24l-31-42h17l-25-34z" fill="#426951" />
+                    <path d="m110 77-19 27h14l-25 33h20l-23 29h65l-23-29h20l-25-33h14l-18-27z" fill="#55775d" />
+                    <path d="M101 188h18v38h-18z" fill="#886b48" />
+                    <path d="M91 225h38v10H91z" fill="#a88a5f" />
+                    <path class="tree-star" d="m110 25 4 11 11 .5-8.5 7 3 11-9.5-6-9.5 6 3-11-8.5-7 11-.5z" fill="#d1ac60" />
+                    <path d="M85 113c7 5 5 10 13 14s7 10 14 13 8 9 15 13" fill="none" stroke="#d3bd85" stroke-linecap="round" stroke-width="2" />
+                    <circle class="bulb" cx="87" cy="116" r="4" fill="#c87960" style="color: #c87960" />
+                    <circle class="bulb" cx="101" cy="128" r="4" fill="#d2a74e" style="color: #d2a74e" />
+                    <circle class="bulb" cx="112" cy="141" r="4" fill="#a8584e" style="color: #a8584e" />
+                    <circle class="bulb" cx="128" cy="155" r="4" fill="#d2a74e" style="color: #d2a74e" />
+                    <circle class="bulb" cx="145" cy="171" r="4" fill="#c87960" style="color: #c87960" />
+                    <circle cx="107" cy="104" r="4.5" fill="#bc8750" />
+                    <circle cx="81" cy="151" r="4.5" fill="#b46b57" />
+                    <circle cx="137" cy="132" r="4.5" fill="#bd9252" />
+                    <circle cx="99" cy="170" r="4.5" fill="#bf9757" />
+                    <path d="M63 212h35v30H63z" fill="#b65d50" />
+                    <path d="M76 212h8v30h-8z" fill="#e4cb98" />
+                    <path d="M59 207h43v9H59z" fill="#c37460" />
+                    <path d="M125 220h32v24h-32z" fill="#d1aa68" />
+                    <path d="M137 220h7v24h-7z" fill="#f3e7cb" />
+                    <path d="M121 215h40v8h-40z" fill="#dfbe7e" />
+                  </svg>
+                  <p class="right-caption">點亮樹上的小星星</p>
+                  <div class="inside-controls">
+                    <button class="action-button" id="lights-button" type="button" aria-pressed="false">
+                      <span aria-hidden="true">✧</span> 點亮聖誕樹
+                    </button>
+                    <button class="action-button" id="gift-button" type="button" aria-expanded="false" aria-controls="gift-reveal">
+                      <span aria-hidden="true">🎁</span> 拆開小驚喜
+                    </button>
+                  </div>
+                  <div class="gift-reveal" id="gift-reveal">
+                    <span class="gift-icon" aria-hidden="true">✧</span>
+                    你本身，就是這個冬天最珍貴的禮物。
+                  </div>
+                </section>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="actions">
+          <button class="main-button" id="open-button" type="button" aria-expanded="false" aria-controls="card">
+            <span id="open-button-label">打開你的聖誕卡</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="hint" id="hint">裡面有一份，專屬於你的冬日祝福</p>
+      </main>
+
+      <footer class="footer">
+        <span>願冬日的每個小小瞬間，都閃閃發光。</span>
+        <span class="footer-note">MADE WITH A LITTLE MAGIC</span>
+      </footer>
+    </div>
+
+    <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+    <button
+      class="snow-toggle"
+      id="snow-button"
+      type="button"
+      aria-label="開啟飄雪"
+      aria-pressed="false"
+      title="開啟飄雪"
+    >
+      ❄
+    </button>
+    <p class="sr-only" id="announcement" aria-live="polite"></p>
+
+    <script>
+      const card = document.querySelector("#card");
+      const openButton = document.querySelector("#open-button");
+      const openButtonLabel = document.querySelector("#open-button-label");
+      const hint = document.querySelector("#hint");
+      const lightsButton = document.querySelector("#lights-button");
+      const treeArt = document.querySelector("#tree-art");
+      const giftButton = document.querySelector("#gift-button");
+      const giftReveal = document.querySelector("#gift-reveal");
+      const snowButton = document.querySelector("#snow-button");
+      const snowLayer = document.querySelector("#snow-layer");
+      const announcement = document.querySelector("#announcement");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      openButton.addEventListener("click", () => {
+        const isOpen = card.classList.toggle("is-open");
+        openButton.setAttribute("aria-expanded", String(isOpen));
+        openButtonLabel.textContent = isOpen ? "把卡片收好" : "打開你的聖誕卡";
+        openButton.querySelector(".button-arrow").textContent = isOpen ? "↶" : "→";
+        hint.textContent = isOpen
+          ? "點亮聖誕樹，或拆開藏在裡面的小驚喜"
+          : "裡面有一份，專屬於你的冬日祝福";
+
+        if (isOpen) {
+          snowButton.classList.add("is-ready");
+          announcement.textContent = "卡片已打開。裡面有一份冬日祝福。";
+        } else {
+          snowButton.classList.remove("is-ready");
+          snowButton.setAttribute("aria-pressed", "false");
+          snowButton.setAttribute("aria-label", "開啟飄雪");
+          snowButton.title = "開啟飄雪";
+          snowLayer.replaceChildren();
+          announcement.textContent = "卡片已收好。";
+        }
+      });
+
+      lightsButton.addEventListener("click", () => {
+        const isOn = lightsButton.getAttribute("aria-pressed") !== "true";
+        lightsButton.setAttribute("aria-pressed", String(isOn));
+        lightsButton.innerHTML = isOn
+          ? '<span aria-hidden="true">✦</span> 熄掉聖誕樹'
+          : '<span aria-hidden="true">✧</span> 點亮聖誕樹';
+        treeArt.classList.toggle("lights-on", isOn);
+        announcement.textContent = isOn ? "聖誕樹的燈亮起來了。" : "聖誕樹的燈已熄滅。";
+      });
+
+      giftButton.addEventListener("click", () => {
+        const isVisible = giftReveal.classList.toggle("is-visible");
+        giftButton.setAttribute("aria-expanded", String(isVisible));
+        giftButton.innerHTML = isVisible
+          ? '<span aria-hidden="true">✧</span> 收起小驚喜'
+          : '<span aria-hidden="true">🎁</span> 拆開小驚喜';
+        announcement.textContent = isVisible
+          ? "你本身，就是這個冬天最珍貴的禮物。"
+          : "小驚喜已收好。";
+      });
+
+      snowButton.addEventListener("click", () => {
+        const isOn = snowButton.getAttribute("aria-pressed") !== "true";
+        snowButton.setAttribute("aria-pressed", String(isOn));
+        snowButton.setAttribute("aria-label", isOn ? "關閉飄雪" : "開啟飄雪");
+        snowButton.title = isOn ? "關閉飄雪" : "開啟飄雪";
+        snowLayer.replaceChildren();
+
+        if (isOn && !reducedMotion.matches) {
+          const flakes = document.createDocumentFragment();
+          for (let index = 0; index < 38; index += 1) {
+            const flake = document.createElement("span");
+            flake.className = "snowflake";
+            flake.textContent = index % 4 === 0 ? "✳" : "·";
+            flake.style.setProperty("--left", `${Math.random() * 100}%`);
+            flake.style.setProperty("--size", `${7 + Math.random() * 12}px`);
+            flake.style.setProperty("--opacity", `${0.3 + Math.random() * 0.55}`);
+            flake.style.setProperty("--duration", `${8 + Math.random() * 12}s`);
+            flake.style.setProperty("--delay", `${-Math.random() * 18}s`);
+            flakes.append(flake);
+          }
+          snowLayer.append(flakes);
+        }
+
+        announcement.textContent = isOn ? "飄雪已開啟。" : "飄雪已關閉。";
+      });
+    </script>
+  </body>
+</html>
