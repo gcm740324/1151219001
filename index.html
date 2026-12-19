@@ -182,19 +182,19 @@
       .letter-heading {
         margin: 0;
         font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
-        font-size: clamp(21px, 3.4vw, 36px);
+        font-size: clamp(20px, 2.8vw, 30px);
         font-weight: 400;
         line-height: 1.55;
         letter-spacing: 0.07em;
       }
 
       .letter-copy {
-        max-width: 245px;
-        margin: 14px 0 0;
+        max-width: 275px;
+        margin: 13px 0 0;
         color: #687365;
         font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
-        font-size: clamp(11px, 1.45vw, 14px);
-        line-height: 2;
+        font-size: clamp(10px, 1.25vw, 13px);
+        line-height: 1.9;
         letter-spacing: 0.05em;
       }
 
@@ -463,6 +463,114 @@
         font-size: 18px;
       }
 
+      .share-panel {
+        position: absolute;
+        z-index: 4;
+        inset: 11%;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 28px;
+        border: 1px solid rgb(184 151 87 / 38%);
+        border-radius: 9px;
+        color: #4a5948;
+        background:
+          radial-gradient(ellipse at 50% 10%, #fffef9, transparent 58%),
+          #f4efdf;
+        box-shadow: 0 16px 38px rgb(52 48 36 / 19%);
+        text-align: center;
+      }
+
+      .share-panel.is-open {
+        display: flex;
+      }
+
+      .share-close {
+        position: absolute;
+        top: 11px;
+        right: 13px;
+        width: 30px;
+        min-height: 30px;
+        padding: 0;
+        font-size: 16px;
+      }
+
+      .share-eyebrow {
+        margin: 0 0 8px;
+        color: #a28754;
+        font-size: 9px;
+        letter-spacing: 0.24em;
+      }
+
+      .share-heading {
+        margin: 0;
+        color: #3e4f40;
+        font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
+        font-size: clamp(19px, 3vw, 27px);
+        font-weight: 400;
+        letter-spacing: 0.1em;
+      }
+
+      .share-description {
+        margin: 8px 0 15px;
+        color: #778071;
+        font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      .share-form {
+        display: grid;
+        width: min(100%, 350px);
+        gap: 8px;
+        text-align: left;
+      }
+
+      .share-label {
+        color: #646d5e;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+      }
+
+      .share-email {
+        width: 100%;
+        min-height: 42px;
+        padding: 0 13px;
+        border: 1px solid #d5cbb4;
+        border-radius: 6px;
+        color: #39483b;
+        background: #fffdf7;
+        font: inherit;
+        font-size: 16px;
+      }
+
+      .share-email:focus-visible {
+        border-color: #9c8154;
+        outline: 2px solid rgb(156 129 84 / 28%);
+        outline-offset: 2px;
+      }
+
+      .share-submit {
+        min-height: 38px;
+        margin-top: 3px;
+        color: #f7f0df;
+        border-color: #49624e;
+        background: #49624e;
+      }
+
+      .share-submit:hover {
+        color: #fffaf0;
+        background: #375541;
+      }
+
+      .share-note {
+        margin: 10px 0 0;
+        color: #96917f;
+        font-size: 10px;
+        line-height: 1.6;
+      }
+
       .actions {
         display: flex;
         min-height: 48px;
@@ -656,13 +764,13 @@
         }
 
         .letter-heading {
-          font-size: clamp(19px, 5.5vw, 28px);
+          font-size: clamp(18px, 4.8vw, 24px);
         }
 
         .letter-copy {
           margin-top: 10px;
-          font-size: clamp(9px, 2.6vw, 12px);
-          line-height: 1.8;
+          font-size: clamp(9px, 2.2vw, 11px);
+          line-height: 1.65;
         }
 
         .small-star {
@@ -707,6 +815,24 @@
           left: 5%;
           padding: 9px 7px;
           font-size: 10px;
+        }
+
+        .share-panel {
+          inset: 7%;
+          padding: 22px 18px;
+        }
+
+        .share-description {
+          margin: 6px 0 11px;
+          font-size: 11px;
+        }
+
+        .share-email {
+          min-height: 38px;
+        }
+
+        .share-note {
+          font-size: 9px;
         }
 
         .cover-face::before {
@@ -835,10 +961,12 @@
               </div>
 
               <div class="cover-inside">
-                <section class="left-page" aria-label="聖誕祝福">
+                <section class="left-page" aria-label="聖誕節介紹">
                   <span class="small-star" aria-hidden="true">✳</span>
-                  <h2 class="letter-heading">親愛的你，<br />聖誕快樂</h2>
-                  <p class="letter-copy">願這個冬天，<br />有熱茶、有笑聲，<br />也有一個讓心暖暖的人。</p>
+                  <h2 class="letter-heading">聖誕節，<br />關於分享</h2>
+                  <p class="letter-copy">
+                    聖誕節在每年 12 月 25 日慶祝。人們用燈飾、相聚與交換心意，傳遞平安和祝福；分享的溫暖，也成了冬日裡最珍貴的傳統。
+                  </p>
                   <p class="signature">願你被溫柔以待</p>
                 </section>
                 <section class="right-page" aria-label="聖誕樹與互動驚喜">
@@ -875,11 +1003,34 @@
                     <button class="action-button" id="gift-button" type="button" aria-expanded="false" aria-controls="gift-reveal">
                       <span aria-hidden="true">🎁</span> 拆開小驚喜
                     </button>
+                    <button class="action-button" id="share-button" type="button" aria-expanded="false" aria-controls="share-panel">
+                      <span aria-hidden="true">✉</span> 寄給朋友
+                    </button>
                   </div>
                   <div class="gift-reveal" id="gift-reveal">
                     <span class="gift-icon" aria-hidden="true">✧</span>
                     你本身，就是這個冬天最珍貴的禮物。
                   </div>
+                </section>
+                <section class="share-panel" id="share-panel" aria-labelledby="share-heading" aria-hidden="true">
+                  <button class="action-button share-close" id="share-close" type="button" aria-label="關閉寄送表單">×</button>
+                  <p class="share-eyebrow">SHARE A LITTLE WARMTH</p>
+                  <h2 class="share-heading" id="share-heading">把祝福寄給朋友</h2>
+                  <p class="share-description">留下一個收件信箱，讓這份冬日心意也抵達對方身邊。</p>
+                  <form class="share-form" id="share-form">
+                    <label class="share-label" for="recipient-email">收件人的 Email</label>
+                    <input
+                      class="share-email"
+                      id="recipient-email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      placeholder="friend@example.com"
+                      required
+                    />
+                    <button class="action-button share-submit" type="submit">用 Email 寄出祝福 <span aria-hidden="true">→</span></button>
+                  </form>
+                  <p class="share-note">將開啟你的郵件程式，確認內容後即可寄出。</p>
                 </section>
               </div>
             </div>
@@ -923,6 +1074,11 @@
       const treeArt = document.querySelector("#tree-art");
       const giftButton = document.querySelector("#gift-button");
       const giftReveal = document.querySelector("#gift-reveal");
+      const shareButton = document.querySelector("#share-button");
+      const sharePanel = document.querySelector("#share-panel");
+      const shareClose = document.querySelector("#share-close");
+      const shareForm = document.querySelector("#share-form");
+      const recipientEmail = document.querySelector("#recipient-email");
       const snowButton = document.querySelector("#snow-button");
       const snowLayer = document.querySelector("#snow-layer");
       const announcement = document.querySelector("#announcement");
@@ -941,6 +1097,9 @@
           snowButton.classList.add("is-ready");
           announcement.textContent = "卡片已打開。裡面有一份冬日祝福。";
         } else {
+          sharePanel.classList.remove("is-open");
+          sharePanel.setAttribute("aria-hidden", "true");
+          shareButton.setAttribute("aria-expanded", "false");
           snowButton.classList.remove("is-ready");
           snowButton.setAttribute("aria-pressed", "false");
           snowButton.setAttribute("aria-label", "開啟飄雪");
@@ -969,6 +1128,44 @@
         announcement.textContent = isVisible
           ? "你本身，就是這個冬天最珍貴的禮物。"
           : "小驚喜已收好。";
+      });
+
+      const closeSharePanel = () => {
+        sharePanel.classList.remove("is-open");
+        sharePanel.setAttribute("aria-hidden", "true");
+        shareButton.setAttribute("aria-expanded", "false");
+        shareButton.focus();
+      };
+
+      shareButton.addEventListener("click", () => {
+        sharePanel.classList.add("is-open");
+        sharePanel.setAttribute("aria-hidden", "false");
+        shareButton.setAttribute("aria-expanded", "true");
+        recipientEmail.focus();
+        announcement.textContent = "請填寫朋友的 Email，寄送聖誕祝福。";
+      });
+
+      shareClose.addEventListener("click", closeSharePanel);
+
+      shareForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!shareForm.reportValidity()) return;
+
+        const subject = "送你一份冬日祝福｜聖誕快樂";
+        const cardLink = /^https?:$/.test(window.location.protocol)
+          ? `\n\n打開這張互動聖誕卡：${window.location.href}`
+          : "";
+        const body = `嗨！我為你準備了一份冬日祝福，祝你聖誕快樂！${cardLink}`;
+        const mailto = `mailto:${recipientEmail.value.trim()}?${new URLSearchParams({ subject, body })}`;
+
+        window.location.href = mailto;
+        announcement.textContent = "已開啟郵件程式，請確認內容後寄出。";
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && sharePanel.classList.contains("is-open")) {
+          closeSharePanel();
+        }
       });
 
       snowButton.addEventListener("click", () => {
