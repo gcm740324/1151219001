@@ -99,12 +99,12 @@
         flex: 1;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        padding: 34px 0 30px;
+        justify-content: flex-start;
+        padding: 30px 0 34px;
       }
 
       .intro {
-        margin-bottom: 30px;
+        margin-bottom: 28px;
         text-align: center;
       }
 
@@ -131,8 +131,24 @@
       }
 
       .scene {
-        width: min(740px, calc(100vw - 42px));
-        perspective: 1800px;
+        width: 100%;
+        perspective: 1500px;
+      }
+
+      .experience {
+        display: grid;
+        width: min(100%, 1120px);
+        grid-template-columns: minmax(0, 1.12fr) minmax(330px, 0.88fr);
+        align-items: stretch;
+        gap: clamp(24px, 4vw, 48px);
+      }
+
+      .card-column {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
       }
 
       .card {
@@ -146,11 +162,42 @@
           0 10px 24px rgb(0 0 0 / 18%),
           0 0 0 1px rgb(243 226 188 / 13%);
         transform-style: preserve-3d;
+        transform: rotateY(-8deg) rotateX(2deg);
+        transition: transform 450ms ease, box-shadow 450ms ease;
+      }
+
+      .card::before {
+        position: absolute;
+        z-index: 0;
+        inset: 5px -8px -7px 5px;
+        border: 1px solid rgb(114 91 61 / 28%);
+        border-radius: inherit;
+        background: repeating-linear-gradient(
+          0deg,
+          #f2ead8 0 2px,
+          #d8cdb8 2px 3px
+        );
+        box-shadow: 9px 13px 22px rgb(0 0 0 / 18%);
+        content: "";
+        transform: translateZ(-11px);
+        pointer-events: none;
+      }
+
+      .card-column:hover .card:not(.is-open) {
+        box-shadow:
+          0 46px 86px rgb(0 0 0 / 39%),
+          0 14px 30px rgb(0 0 0 / 20%),
+          0 0 0 1px rgb(243 226 188 / 18%);
+        transform: rotateY(-3deg) rotateX(1deg) translateY(-4px);
+      }
+
+      .card.is-open {
+        transform: rotateY(0) rotateX(0);
       }
 
       .card::after {
         position: absolute;
-        z-index: 1;
+        z-index: 3;
         inset: 0;
         border: 1px solid rgb(255 255 255 / 27%);
         border-radius: inherit;
@@ -746,6 +793,360 @@
         }
       }
 
+      .guide {
+        min-width: 0;
+        min-height: 100%;
+        padding: clamp(20px, 3vw, 30px);
+        border: 1px solid rgb(231 207 159 / 20%);
+        border-radius: 16px;
+        background:
+          radial-gradient(ellipse at 95% 0%, rgb(91 119 83 / 20%), transparent 48%),
+          linear-gradient(145deg, rgb(31 51 42 / 95%), rgb(21 38 32 / 96%));
+        box-shadow:
+          0 24px 60px rgb(0 0 0 / 18%),
+          inset 0 1px 0 rgb(255 255 255 / 5%);
+      }
+
+      .guide-kicker,
+      .panel-kicker {
+        margin: 0;
+        color: #d7bc7c;
+        font-size: 9px;
+        letter-spacing: 0.25em;
+      }
+
+      .guide-title {
+        margin: 7px 0 19px;
+        color: #f3ead7;
+        font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
+        font-size: 25px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+      }
+
+      .guide-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        padding: 4px;
+        border: 1px solid rgb(238 223 191 / 12%);
+        border-radius: 9px;
+        background: rgb(9 24 19 / 42%);
+      }
+
+      .guide-tab {
+        min-height: 37px;
+        padding: 6px 8px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        color: #b7c1b2;
+        background: transparent;
+        cursor: pointer;
+        font-size: 11px;
+        transition:
+          color 160ms ease,
+          background 160ms ease,
+          border-color 160ms ease;
+      }
+
+      .guide-tab:hover {
+        color: #fff5df;
+        background: rgb(255 255 255 / 5%);
+      }
+
+      .guide-tab[aria-selected="true"] {
+        border-color: rgb(231 207 159 / 30%);
+        color: #f4e3ba;
+        background: rgb(231 207 159 / 11%);
+      }
+
+      .guide-tab:focus-visible,
+      .activity-card:focus-visible,
+      .quiz-answer:focus-visible,
+      .quiz-button:focus-visible {
+        outline: 2px solid #e7c786;
+        outline-offset: 3px;
+      }
+
+      .guide-panel {
+        padding-top: 23px;
+        animation: panel-in 220ms ease both;
+      }
+
+      .guide-panel[hidden] {
+        display: none;
+      }
+
+      .guide-panel h3 {
+        margin: 7px 0 10px;
+        color: #f3ead7;
+        font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
+        font-size: clamp(20px, 2.4vw, 25px);
+        font-weight: 400;
+        letter-spacing: 0.04em;
+      }
+
+      .guide-copy {
+        margin: 0;
+        color: #c1cbbd;
+        font-size: 12px;
+        line-height: 1.95;
+      }
+
+      .history-note {
+        display: flex;
+        gap: 12px;
+        margin-top: 18px;
+        padding: 13px 14px;
+        border: 1px solid rgb(231 207 159 / 17%);
+        border-radius: 9px;
+        background: rgb(255 255 255 / 4%);
+      }
+
+      .history-mark {
+        flex: 0 0 auto;
+        color: #e7c786;
+        font-size: 15px;
+      }
+
+      .history-note p {
+        margin: 0;
+        color: #d9d4c4;
+        font-size: 11px;
+        line-height: 1.8;
+      }
+
+      .tradition-list {
+        display: grid;
+        gap: 10px;
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tradition-list li {
+        display: grid;
+        grid-template-columns: 31px 1fr;
+        gap: 10px;
+        align-items: start;
+        color: #c6cebf;
+        font-size: 11px;
+        line-height: 1.7;
+      }
+
+      .tradition-icon {
+        display: grid;
+        width: 29px;
+        height: 29px;
+        place-items: center;
+        border: 1px solid rgb(231 207 159 / 17%);
+        border-radius: 8px;
+        color: #e4c985;
+        background: rgb(231 207 159 / 7%);
+      }
+
+      .activity-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .activity-card {
+        display: flex;
+        min-height: 82px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 7px;
+        padding: 11px;
+        border: 1px solid rgb(231 207 159 / 18%);
+        border-radius: 9px;
+        color: #dcd7c7;
+        background: rgb(255 255 255 / 4%);
+        cursor: pointer;
+        text-align: left;
+        transition:
+          transform 160ms ease,
+          border-color 160ms ease,
+          background 160ms ease;
+      }
+
+      .activity-card:hover,
+      .activity-card[aria-pressed="true"] {
+        border-color: rgb(231 207 159 / 55%);
+        background: rgb(231 207 159 / 10%);
+        transform: translateY(-2px);
+      }
+
+      .activity-icon {
+        color: #e7c786;
+        font-size: 17px;
+      }
+
+      .activity-name {
+        font-size: 10px;
+        letter-spacing: 0.03em;
+      }
+
+      .activity-detail {
+        min-height: 54px;
+        margin: 11px 0 0;
+        padding: 11px 13px;
+        border-left: 2px solid #b89a5c;
+        border-radius: 0 7px 7px 0;
+        color: #d1d3c4;
+        background: rgb(255 255 255 / 4%);
+        font-size: 11px;
+        line-height: 1.8;
+      }
+
+      .quiz-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 14px 0 13px;
+        color: #b5c0b2;
+        font-size: 10px;
+      }
+
+      .quiz-question {
+        min-height: 52px;
+        margin: 0 0 12px;
+        color: #f3ead7;
+        font-family: "Iowan Old Style", "Baskerville", "Songti TC", serif;
+        font-size: 17px;
+        font-weight: 400;
+        line-height: 1.55;
+      }
+
+      .quiz-options {
+        display: grid;
+        gap: 7px;
+      }
+
+      .quiz-answer {
+        display: flex;
+        min-height: 38px;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 11px;
+        border: 1px solid rgb(231 207 159 / 16%);
+        border-radius: 7px;
+        color: #c8d0c3;
+        background: rgb(255 255 255 / 3%);
+        cursor: pointer;
+        font-size: 11px;
+        text-align: left;
+        transition:
+          border-color 160ms ease,
+          background 160ms ease;
+      }
+
+      .quiz-answer::before {
+        display: grid;
+        width: 16px;
+        height: 16px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid #8e9b88;
+        border-radius: 50%;
+        content: "";
+      }
+
+      .quiz-answer[aria-pressed="true"] {
+        border-color: rgb(231 207 159 / 57%);
+        color: #f2e7cb;
+        background: rgb(231 207 159 / 9%);
+      }
+
+      .quiz-answer.is-correct {
+        border-color: rgb(174 207 153 / 58%);
+        background: rgb(174 207 153 / 9%);
+      }
+
+      .quiz-answer.is-incorrect {
+        border-color: rgb(227 170 145 / 55%);
+        background: rgb(227 170 145 / 8%);
+      }
+
+      .quiz-answer[aria-pressed="true"]::before {
+        border-color: #e7c786;
+        background: #e7c786;
+        box-shadow: inset 0 0 0 4px #21372d;
+      }
+
+      .quiz-feedback {
+        min-height: 25px;
+        margin: 10px 0 5px;
+        color: #d8c68f;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .quiz-feedback.is-correct {
+        color: #b9d1a7;
+      }
+
+      .quiz-feedback.is-incorrect {
+        color: #e3aa91;
+      }
+
+      .quiz-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .quiz-button {
+        min-height: 34px;
+        padding: 6px 13px;
+        border: 1px solid rgb(231 207 159 / 36%);
+        border-radius: 999px;
+        color: #f0dfb8;
+        background: rgb(231 207 159 / 9%);
+        cursor: pointer;
+        font-size: 10px;
+      }
+
+      .quiz-button:hover:not(:disabled) {
+        background: rgb(231 207 159 / 17%);
+      }
+
+      .quiz-button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+
+      @keyframes panel-in {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 860px) {
+        .experience {
+          max-width: 620px;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 30px;
+        }
+
+        .card-column {
+          width: min(100%, 560px);
+          margin: 0 auto;
+        }
+
+        .guide {
+          width: 100%;
+        }
+      }
+
       @media (max-width: 600px) {
         .page {
           min-height: 100svh;
@@ -770,6 +1171,10 @@
 
         .scene {
           width: min(500px, calc(100vw - 36px));
+        }
+
+        .guide {
+          padding: 20px;
         }
 
         .card {
@@ -956,12 +1361,14 @@
 
       <main>
         <section class="intro" aria-labelledby="page-title">
-          <p class="eyebrow">THIS SEASON, MADE FOR YOU</p>
-          <h1 id="page-title">把祝福，輕輕打開</h1>
-          <p class="subtitle">一張藏著冬日驚喜的立體聖誕卡片</p>
+          <p class="eyebrow">A LITTLE CHRISTMAS DISCOVERY</p>
+          <h1 id="page-title">一起探索聖誕的故事</h1>
+          <p class="subtitle">從節日由來到冬日習俗，翻開卡片、玩個小測驗</p>
         </section>
 
-        <div class="scene">
+        <div class="experience">
+          <div class="card-column">
+          <div class="scene">
           <article class="card" id="card" aria-label="互動式 3D 聖誕卡片">
             <div class="cover">
               <div class="cover-face">
@@ -1078,12 +1485,131 @@
           </button>
         </div>
         <p class="hint" id="hint">裡面有一份，專屬於你的冬日祝福</p>
+          </div>
+
+          <aside class="guide" aria-labelledby="guide-title">
+            <p class="guide-kicker">EXPLORE THE SEASON</p>
+            <h2 class="guide-title" id="guide-title">聖誕節小教室</h2>
+            <div class="guide-tabs" role="tablist" aria-label="聖誕節主題">
+              <button
+                class="guide-tab"
+                id="tab-origin"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-origin"
+                tabindex="0"
+              >節日由來</button>
+              <button
+                class="guide-tab"
+                id="tab-activities"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-activities"
+                tabindex="-1"
+              >習俗活動</button>
+              <button
+                class="guide-tab"
+                id="tab-quiz"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-quiz"
+                tabindex="-1"
+              >互動問答</button>
+            </div>
+
+            <div class="guide-content">
+              <section
+                class="guide-panel"
+                id="panel-origin"
+                role="tabpanel"
+                aria-labelledby="tab-origin"
+                tabindex="0"
+              >
+                <p class="panel-kicker">THE STORY BEHIND CHRISTMAS</p>
+                <h3>聖誕節從哪裡來？</h3>
+                <p class="guide-copy">
+                  聖誕節是基督宗教紀念耶穌基督誕生的重要節日。新約聖經記載了耶穌誕生的故事，但沒有記下確切日期；現存的羅馬文獻顯示，公元四世紀已有在 12 月 25 日慶祝聖誕的紀錄。
+                </p>
+                <ul class="tradition-list">
+                  <li>
+                    <span class="tradition-icon" aria-hidden="true">✦</span>
+                    <span><strong>節日的意義</strong><br />紀念耶穌誕生，也傳遞平安、盼望與關懷。</span>
+                  </li>
+                  <li>
+                    <span class="tradition-icon" aria-hidden="true">❄</span>
+                    <span><strong>日期的小知識</strong><br />12 月 25 日是傳統慶祝日，並非聖經記載的確切生日。</span>
+                  </li>
+                </ul>
+                <div class="history-note">
+                  <span class="history-mark" aria-hidden="true">✧</span>
+                  <p>不同地方發展出各自的聖誕習俗；今天許多人也把聖誕節當成與親友相聚、分享祝福的時刻。</p>
+                </div>
+              </section>
+
+              <section
+                class="guide-panel"
+                id="panel-activities"
+                role="tabpanel"
+                aria-labelledby="tab-activities"
+                tabindex="0"
+                hidden
+              >
+                <p class="panel-kicker">TRADITIONS TO SHARE</p>
+                <h3>聖誕節怎麼慶祝？</h3>
+                <p class="guide-copy">選一個活動，看看它如何為節日增添意義。</p>
+                <div class="activity-grid">
+                  <button class="activity-card" type="button" data-activity="tree" aria-pressed="false">
+                    <span class="activity-icon" aria-hidden="true">✳</span>
+                    <span class="activity-name">裝飾聖誕樹</span>
+                  </button>
+                  <button class="activity-card" type="button" data-activity="carols" aria-pressed="false">
+                    <span class="activity-icon" aria-hidden="true">♫</span>
+                    <span class="activity-name">唱聖誕歌曲</span>
+                  </button>
+                  <button class="activity-card" type="button" data-activity="gifts" aria-pressed="false">
+                    <span class="activity-icon" aria-hidden="true">🎁</span>
+                    <span class="activity-name">交換禮物</span>
+                  </button>
+                </div>
+                <p class="activity-detail" id="activity-detail" aria-live="polite">
+                  點選上方活動，探索它背後的聖誕心意。
+                </p>
+              </section>
+
+              <section
+                class="guide-panel"
+                id="panel-quiz"
+                role="tabpanel"
+                aria-labelledby="tab-quiz"
+                tabindex="0"
+                hidden
+              >
+                <p class="panel-kicker">A TINY CHRISTMAS QUIZ</p>
+                <h3>聖誕知識小挑戰</h3>
+                <div class="quiz-meta">
+                  <span id="quiz-progress">第 1 題，共 3 題</span>
+                  <span id="quiz-score">答對 0 題</span>
+                </div>
+                <p class="quiz-question" id="quiz-question"></p>
+                <div class="quiz-options" id="quiz-options" role="group" aria-label="選擇一個答案"></div>
+                <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+                <div class="quiz-actions">
+                  <button class="quiz-button" id="quiz-submit" type="button" disabled>確認答案</button>
+                  <button class="quiz-button" id="quiz-next" type="button" hidden>下一題 →</button>
+                </div>
+              </section>
+            </div>
+          </aside>
+        </div>
       </main>
 
       <footer class="footer">
         <span>願冬日的每個小小瞬間，都閃閃發光。</span>
         <span class="footer-note">MADE WITH A LITTLE MAGIC</span>
-        <span class="version" aria-label="目前版本 1.0.1">V1.0.1</span>
+        <span class="version" aria-label="目前版本 1.0.2">V1.0.2</span>
       </footer>
     </div>
 
@@ -1118,6 +1644,148 @@
       const snowLayer = document.querySelector("#snow-layer");
       const announcement = document.querySelector("#announcement");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const guideTabs = [...document.querySelectorAll(".guide-tab")];
+      const guidePanels = [...document.querySelectorAll(".guide-panel")];
+      const activityCards = [...document.querySelectorAll(".activity-card")];
+      const activityDetail = document.querySelector("#activity-detail");
+      const quizProgress = document.querySelector("#quiz-progress");
+      const quizScoreLabel = document.querySelector("#quiz-score");
+      const quizQuestion = document.querySelector("#quiz-question");
+      const quizOptions = document.querySelector("#quiz-options");
+      const quizFeedback = document.querySelector("#quiz-feedback");
+      const quizSubmit = document.querySelector("#quiz-submit");
+      const quizNext = document.querySelector("#quiz-next");
+
+      const activityDescriptions = {
+        tree: "常綠的聖誕樹成為節日象徵之一；一起掛上裝飾，也代表為冬日添上光亮與希望。",
+        carols: "聖誕歌曲把節日故事與祝福唱給大家聽。不同地區有各自的旋律，也有人相約報佳音。",
+        gifts: "交換禮物是分享心意的一種方式。禮物不必昂貴，一張卡片或一句祝福也能傳達關懷。",
+      };
+
+      const quizQuestions = [
+        {
+          question: "基督宗教慶祝聖誕節，主要是紀念什麼？",
+          answers: ["耶穌基督誕生", "新年的開始", "冬季的第一場雪"],
+          correct: 0,
+          explanation: "答對了！聖誕節是紀念耶穌基督誕生的節日。",
+        },
+        {
+          question: "關於 12 月 25 日，哪個說法正確？",
+          answers: [
+            "聖經記載耶穌在這一天出生",
+            "現存羅馬文獻在公元四世紀已有這天慶祝聖誕的紀錄",
+            "所有國家都在這天放假慶祝",
+          ],
+          correct: 1,
+          explanation: "正確！聖經沒有記載確切生日；現存羅馬文獻顯示，公元四世紀已有 12 月 25 日慶祝聖誕的紀錄。",
+        },
+        {
+          question: "分享聖誕祝福，最重要的是什麼？",
+          answers: ["禮物一定要很昂貴", "每個人都要有聖誕樹", "傳遞關懷、平安與心意"],
+          correct: 2,
+          explanation: "沒錯！聖誕的習俗因地而異，分享關懷與祝福才是重要的心意。",
+        },
+      ];
+
+      guideTabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => selectGuideTab(index));
+        tab.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          const direction = event.key === "ArrowRight" ? 1 : -1;
+          const nextIndex = (index + direction + guideTabs.length) % guideTabs.length;
+          selectGuideTab(nextIndex);
+          guideTabs[nextIndex].focus();
+        });
+      });
+
+      function selectGuideTab(activeIndex) {
+        guideTabs.forEach((tab, index) => {
+          const isActive = index === activeIndex;
+          tab.setAttribute("aria-selected", String(isActive));
+          tab.tabIndex = isActive ? 0 : -1;
+          guidePanels[index].hidden = !isActive;
+        });
+      }
+
+      activityCards.forEach((activity) => {
+        activity.addEventListener("click", () => {
+          activityCards.forEach((card) => {
+            card.setAttribute("aria-pressed", String(card === activity));
+          });
+          activityDetail.textContent = activityDescriptions[activity.dataset.activity];
+        });
+      });
+
+      let questionIndex = 0;
+      let correctAnswers = 0;
+      let selectedAnswer = null;
+      let answered = false;
+
+      function renderQuestion() {
+        const currentQuestion = quizQuestions[questionIndex];
+        quizProgress.textContent = `第 ${questionIndex + 1} 題，共 ${quizQuestions.length} 題`;
+        quizScoreLabel.textContent = `答對 ${correctAnswers} 題`;
+        quizQuestion.textContent = currentQuestion.question;
+        quizFeedback.textContent = "";
+        quizFeedback.className = "quiz-feedback";
+        quizOptions.replaceChildren();
+        selectedAnswer = null;
+        answered = false;
+        quizSubmit.disabled = true;
+        quizSubmit.hidden = false;
+        quizNext.hidden = true;
+
+        currentQuestion.answers.forEach((answer, answerIndex) => {
+          const option = document.createElement("button");
+          option.className = "quiz-answer";
+          option.type = "button";
+          option.textContent = answer;
+          option.setAttribute("aria-pressed", "false");
+          option.addEventListener("click", () => {
+            if (answered) return;
+            selectedAnswer = answerIndex;
+            quizSubmit.disabled = false;
+            quizOptions.querySelectorAll(".quiz-answer").forEach((item, index) => {
+              item.setAttribute("aria-pressed", String(index === answerIndex));
+            });
+          });
+          quizOptions.append(option);
+        });
+      }
+
+      quizSubmit.addEventListener("click", () => {
+        if (selectedAnswer === null || answered) return;
+        answered = true;
+        const currentQuestion = quizQuestions[questionIndex];
+        const isCorrect = selectedAnswer === currentQuestion.correct;
+        if (isCorrect) correctAnswers += 1;
+        quizScoreLabel.textContent = `答對 ${correctAnswers} 題`;
+        quizFeedback.textContent = isCorrect
+          ? currentQuestion.explanation
+          : `再記住這個小知識：${currentQuestion.explanation}`;
+        quizFeedback.classList.add(isCorrect ? "is-correct" : "is-incorrect");
+        quizOptions.querySelectorAll(".quiz-answer").forEach((option, index) => {
+          if (index === currentQuestion.correct) option.classList.add("is-correct");
+          if (index === selectedAnswer && !isCorrect) option.classList.add("is-incorrect");
+        });
+        quizSubmit.hidden = true;
+        quizNext.hidden = false;
+        quizNext.textContent =
+          questionIndex === quizQuestions.length - 1 ? "再玩一次 ↺" : "下一題 →";
+      });
+
+      quizNext.addEventListener("click", () => {
+        if (questionIndex === quizQuestions.length - 1) {
+          questionIndex = 0;
+          correctAnswers = 0;
+        } else {
+          questionIndex += 1;
+        }
+        renderQuestion();
+      });
+
+      renderQuestion();
 
       openButton.addEventListener("click", () => {
         const isOpen = card.classList.toggle("is-open");
